@@ -7,7 +7,6 @@ class SeasonHeader extends StatelessWidget {
     super.key,
     required this.label,
     required this.isCurrent,
-    required this.totalCps,
     required this.tournamentCount,
     required this.record,
     required this.onSeasonTap,
@@ -15,7 +14,6 @@ class SeasonHeader extends StatelessWidget {
 
   final String label;
   final bool isCurrent;
-  final int totalCps;
   final int tournamentCount;
   final MatchRecord record;
   final VoidCallback onSeasonTap;
@@ -81,29 +79,6 @@ class SeasonHeader extends StatelessWidget {
                     ),
                   ),
                 ],
-              ),
-            ],
-          ),
-          SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                "$totalCps",
-                style: TextStyle(
-                  color: AppColors.accent,
-                  fontSize: 56,
-                  fontWeight: FontWeight.w700,
-                  height: 1,
-                  letterSpacing: -1,
-                ),
-              ),
-              SizedBox(width: 12),
-              Text(
-                "CPs",
-                style: TextStyle(color: AppColors.muted, fontSize: 22),
               ),
             ],
           ),

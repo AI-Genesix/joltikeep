@@ -113,7 +113,6 @@ class _SeasonView extends ConsumerWidget {
                 date: DateTime.now(),
                 deck: const Deck(name: "Hide 'n Sneak", pokemonIds: [781, 384]),
                 result: TournamentResult.top8,
-                cps: 280,
               ),
             );
           },
@@ -137,7 +136,6 @@ class _SeasonView extends ConsumerWidget {
                 SeasonHeader(
                   label: season.label,
                   isCurrent: season.isActiveAt(DateTime.now()),
-                  totalCps: totalCps(list),
                   tournamentCount: list.length,
                   record: seasonRecord(list),
                   onSeasonTap: () => showModalBottomSheet(

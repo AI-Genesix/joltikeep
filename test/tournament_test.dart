@@ -14,7 +14,6 @@ Tournament makeTournament(int cps) => Tournament(
   date: DateTime.now(),
   deck: Deck(name: "test", pokemonIds: [001]),
   result: TournamentResult.top16,
-  cps: cps,
 );
 
 void main() {
@@ -26,7 +25,6 @@ void main() {
       date: DateTime.parse("2026-10-17"),
       deck: Deck(name: "HnS", pokemonIds: [781]),
       result: TournamentResult.finalist,
-      cps: 325,
     );
     expect(tournament.rounds, isEmpty);
   });
@@ -38,7 +36,6 @@ void main() {
       date: DateTime.parse("2026-10-17"),
       deck: Deck(name: "HnS", pokemonIds: [781]),
       result: TournamentResult.finalist,
-      cps: 325,
       rounds: [
         makeRound(RoundHistory.ww),
         makeRound(RoundHistory.lww),
@@ -57,7 +54,6 @@ void main() {
       date: DateTime.parse("2026-10-17"),
       deck: Deck(name: "HnS", pokemonIds: [781]),
       result: TournamentResult.finalist,
-      cps: 325,
       rounds: [makeRound(RoundHistory.ww)],
     );
     expect(tournament.toMap(), {
@@ -80,11 +76,5 @@ void main() {
         },
       ],
     });
-  });
-  test('Addition CPs', () {
-    final tournamentList = [makeTournament(130), makeTournament(60)];
-    final tournamentEmpty = <Tournament>[];
-    expect(totalCps(tournamentList), 190);
-    expect(totalCps(tournamentEmpty), 0);
   });
 }

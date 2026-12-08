@@ -105,8 +105,6 @@ class Tournament {
     required this.date,
     required this.deck,
     required this.result,
-    required this.cps,
-
     this.rounds = const [],
   });
 
@@ -116,7 +114,6 @@ class Tournament {
   final DateTime date;
   final Deck deck;
   final TournamentResult result;
-  final int cps;
   final List<Round> rounds;
 
   MatchRecord get record {
@@ -142,7 +139,6 @@ class Tournament {
       'date': Timestamp.fromDate(date),
       'deck': deck.toMap(),
       'result': result.name,
-      'cps': cps,
       'rounds': rounds.map((r) => r.toMap()).toList(),
     };
   }
@@ -154,7 +150,6 @@ class Tournament {
       type: TournamentType.values.byName(map['type'] as String),
       result: TournamentResult.values.byName(map['result'] as String),
       date: (map['date'] as Timestamp).toDate(),
-      cps: map['cps'] as int,
       deck: Deck.fromMap(Map<String, dynamic>.from(map['deck'] as Map)),
       rounds: (map['rounds'] as List? ?? [])
           .map((r) => Round.fromMap(Map<String, dynamic>.from(r as Map)))
@@ -214,13 +209,6 @@ class Season {
     final endExclusive = DateTime(end.year, end.month, end.day + 1);
     return !date.isBefore(start) && date.isBefore(endExclusive);
   }
-}
-
-int totalCps(List<Tournament> tournaments) {
-  return tournaments.fold<int>(
-    0,
-    (total, tournament) => total + tournament.cps,
-  );
 }
 
 MatchRecord seasonRecord(List<Tournament> tournaments) {

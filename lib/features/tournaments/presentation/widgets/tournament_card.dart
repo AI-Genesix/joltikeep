@@ -78,26 +78,6 @@ class TournamentCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        '+${tournament.cps}',
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        'CPs',
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: AppColors.muted,
-                          letterSpacing: 0.6,
-                        ),
-                      ),
-                    ],
-                  ),
                 ],
               ),
               SizedBox(height: 12),
