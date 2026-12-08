@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:joltikeep/app/theme.dart';
 import 'package:joltikeep/features/tournaments/domain/models.dart';
 import 'package:joltikeep/features/tournaments/presentation/formatters.dart';
+import 'package:joltikeep/features/tournaments/presentation/widgets/date_field.dart';
 import 'package:joltikeep/features/tournaments/providers.dart';
 
 class SeasonFormScreen extends ConsumerStatefulWidget {
@@ -65,32 +66,20 @@ class _SeasonFormScreenState extends ConsumerState<SeasonFormScreen> {
                 ),
               ),
               const SizedBox(height: 12),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Début'),
-                subtitle: Text(formatDate(_start)),
-                trailing: const Icon(Icons.calendar_today),
-                onTap: () async {
+              DateField(label: "Début", date: _start, onTap: () async {
                   final picked = await _pickDate(_start);
                   if (picked == null || !mounted) return;
                   setState(() {
                     _start = picked;
                   });
-                },
-              ),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Fin'),
-                subtitle: Text(formatDate(_end)),
-                trailing: const Icon(Icons.calendar_today),
-                onTap: () async {
+                },),
+              DateField(label: "Fin", date: _end, onTap: () async {
                   final picked = await _pickDate(_end);
                   if (picked == null || !mounted) return;
                   setState(() {
                     _end = picked;
                   });
-                },
-              ),
+                },),
               if (datesError != null)
                 Text(
                   datesError,

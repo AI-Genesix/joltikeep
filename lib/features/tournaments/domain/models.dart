@@ -253,3 +253,11 @@ String? seasonDatesError(DateTime start, DateTime end) {
       ? "La date de fin doit être ultérieure à celle de début"
       : null;
 }
+
+DateTime defaultTournamentDate(Season season, DateTime now) {
+  // Clamp de date pour la contenir dans la saison
+  final today = DateTime(now.year, now.month, now.day);
+  if (today.isBefore(season.start)) return season.start;
+  if (today.isAfter(season.end)) return season.end;
+  return today;
+}

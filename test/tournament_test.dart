@@ -77,4 +77,51 @@ void main() {
       ],
     });
   });
+  group('defaultTournamentDate', () {
+    final season = Season(
+      id: 's',
+      label: 'Saison 2027',
+      start: DateTime(2026, 9, 1),
+      end: DateTime(2027, 8, 31),
+    );
+
+    test('saison en cours : le jour même, sans l\'heure', () {
+      expect(
+        defaultTournamentDate(season, DateTime(2026, 11, 12, 14, 30)),
+        DateTime(2026, 11, 12),
+      );
+    });
+    test('saison passée : le dernier jour', () {
+      expect(
+        defaultTournamentDate(season, DateTime(2027, 9, 15)),
+        DateTime(2027, 8, 31),
+      );
+    });
+    test('saison future : le premier jour', () {
+      expect(
+        defaultTournamentDate(season, DateTime(2026, 8, 1)),
+        DateTime(2026, 9, 1),
+      );
+    });
+    test('bornes : premier et dernier jour inclus', () {
+      expect(
+        defaultTournamentDate(season, DateTime(2026, 9, 1)),
+        DateTime(2026, 9, 1),
+      );
+      expect(
+        defaultTournamentDate(season, DateTime(2027, 8, 31, 23, 59)),
+        DateTime(2027, 8, 31),
+      );
+    });
+    test('bornes : la veille et le lendemain sont ramenés dans la saison', () {
+      expect(
+        defaultTournamentDate(season, DateTime(2026, 8, 31)),
+        DateTime(2026, 9, 1),
+      );
+      expect(
+        defaultTournamentDate(season, DateTime(2027, 9, 1)),
+        DateTime(2027, 8, 31),
+      );
+    });
+  });
 }
