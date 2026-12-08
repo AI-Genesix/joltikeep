@@ -115,33 +115,6 @@ class _SeasonView extends ConsumerWidget {
     final tournaments = ref.watch(tournamentsProvider(season.id));
     return Column(
       children: [
-        TextButton(
-          onPressed: () {
-            final repo = ref.read(tournamentRepositoryProvider);
-            repo.saveTournament(
-              season.id,
-              Tournament(
-                id: repo.newTournamentId(season.id),
-                name: "Tournoi test",
-                type: TournamentType.challenge,
-                date: DateTime.now(),
-                deck: const Deck(name: "Hide 'n Sneak", pokemonIds: [781, 384]),
-                result: TournamentResult.top8,
-              ),
-            );
-          },
-          child: const Text('Ajouter un tournoi test'),
-        ),
-        TextButton(
-          onPressed: () async {
-            final deck = await Navigator.push<Deck>(
-              context,
-              MaterialPageRoute(builder: (_) => const DeckPickerScreen()),
-            );
-            debugPrint('Deck choisi : ${deck?.name} ${deck?.pokemonIds}}');
-          },
-          child: const Text('Test sélection deck'),
-        ),
         Expanded(
           child: tournaments.when(
             data: (list) => ListView(
