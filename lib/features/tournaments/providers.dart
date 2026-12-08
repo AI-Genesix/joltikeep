@@ -54,3 +54,12 @@ final pokedexProvider = FutureProvider<List<Pokemon>>((ref) async {
   final raw = await rootBundle.loadString('assets/data/pokedex.json');
   return parsePokedex(raw);
 });
+
+typedef TournamentKey = ({String seasonId, String tournamentId});
+
+final tournamentProvider =
+    StreamProvider.family<Tournament?, TournamentKey>((ref, key) {
+  return ref
+      .watch(tournamentRepositoryProvider)
+      .watchTournament(key.seasonId, key.tournamentId); // adaptez à votre signature
+});

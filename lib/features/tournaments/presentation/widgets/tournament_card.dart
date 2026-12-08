@@ -10,10 +10,12 @@ class TournamentCard extends StatelessWidget {
     super.key,
     required this.tournament,
     required this.onLongPress,
+    required this.onTap
   });
 
   final Tournament tournament;
   final VoidCallback? onLongPress;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +30,7 @@ class TournamentCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
         ),
         onLongPress: onLongPress,
+        onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(

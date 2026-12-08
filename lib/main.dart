@@ -4,8 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart'; // Gestion d'état
 import 'package:firebase_auth/firebase_auth.dart'; // Authentification
 import 'package:joltikeep/app/theme.dart';
 import 'package:joltikeep/features/tournaments/domain/models.dart';
-import 'package:joltikeep/features/tournaments/presentation/screens/deck_picker.dart';
 import 'package:joltikeep/features/tournaments/presentation/screens/season_form.dart';
+import 'package:joltikeep/features/tournaments/presentation/screens/tournament_details.dart';
 import 'package:joltikeep/features/tournaments/presentation/screens/tournament_form.dart';
 import 'package:joltikeep/features/tournaments/presentation/widgets/season_header.dart';
 import 'package:joltikeep/features/tournaments/presentation/widgets/season_picker_sheet.dart';
@@ -146,6 +146,7 @@ class _SeasonView extends ConsumerWidget {
                           .read(tournamentRepositoryProvider)
                           .deleteTournament(season.id, t.id);
                     },
+                    onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => TournamentDetailScreen(seasonId: season.id, tournamentId: t.id))),
                   ),
                   const SizedBox(height: 12),
                 ],
