@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:joltikeep/app/theme.dart';
 import 'package:joltikeep/features/tournaments/domain/models.dart';
-import 'package:joltikeep/features/tournaments/presentation/formatters.dart';
 import 'package:joltikeep/features/tournaments/presentation/widgets/date_field.dart';
 import 'package:joltikeep/features/tournaments/providers.dart';
 
