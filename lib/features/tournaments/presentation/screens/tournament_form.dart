@@ -8,7 +8,7 @@ import 'package:joltikeep/features/tournaments/presentation/widgets/deck_icons.d
 import 'package:joltikeep/features/tournaments/providers.dart';
 
 class TournamentFormScreen extends ConsumerStatefulWidget {
-  const TournamentFormScreen({super.key, required this.season}); 
+  const TournamentFormScreen({super.key, required this.season});
   // Passer la saison en paramètre pour ne pas faire deviner le formulaire
   final Season season;
 
@@ -20,7 +20,8 @@ class TournamentFormScreen extends ConsumerStatefulWidget {
 class _TournamentFormScreenState extends ConsumerState<TournamentFormScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
-  TournamentType _type = TournamentType.challenge; // adaptez au nom de votre valeur
+  TournamentType _type =
+      TournamentType.challenge; // adaptez au nom de votre valeur
   late DateTime _date;
   Deck? _deck;
 
@@ -63,7 +64,9 @@ class _TournamentFormScreenState extends ConsumerState<TournamentFormScreen> {
 
     final repository = ref.read(tournamentRepositoryProvider);
     final tournament = Tournament(
-      id: repository.newTournamentId(widget.season.id), // adaptez à la signature
+      id: repository.newTournamentId(
+        widget.season.id,
+      ), // adaptez à la signature
       name: _nameController.text.trim(),
       type: _type,
       date: _date,
@@ -92,8 +95,9 @@ class _TournamentFormScreenState extends ConsumerState<TournamentFormScreen> {
                 labelText: 'Nom du tournoi',
                 hintText: 'Ex. Challenge Lyon',
               ),
-              validator: (value) =>
-                  (value ?? '').trim().isEmpty ? 'Le nom ne peut pas être vide' : null,
+              validator: (value) => (value ?? '').trim().isEmpty
+                  ? 'Le nom ne peut pas être vide'
+                  : null,
             ),
             const SizedBox(height: 24),
             const Text('Type'),
@@ -114,7 +118,9 @@ class _TournamentFormScreenState extends ConsumerState<TournamentFormScreen> {
             DateField(label: 'Date', date: _date, onTap: _pickDate),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: deck == null ? null : DeckIcons(pokemonIds: deck.pokemonIds),
+              leading: deck == null
+                  ? null
+                  : DeckIcons(pokemonIds: deck.pokemonIds),
               title: Text(deck?.name ?? 'Choisir un deck'),
               trailing: const Icon(Icons.chevron_right),
               onTap: _pickDeck,

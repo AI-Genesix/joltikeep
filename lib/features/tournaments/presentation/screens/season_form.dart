@@ -65,20 +65,28 @@ class _SeasonFormScreenState extends ConsumerState<SeasonFormScreen> {
                 ),
               ),
               const SizedBox(height: 12),
-              DateField(label: "Début", date: _start, onTap: () async {
+              DateField(
+                label: "Début",
+                date: _start,
+                onTap: () async {
                   final picked = await _pickDate(_start);
                   if (picked == null || !mounted) return;
                   setState(() {
                     _start = picked;
                   });
-                },),
-              DateField(label: "Fin", date: _end, onTap: () async {
+                },
+              ),
+              DateField(
+                label: "Fin",
+                date: _end,
+                onTap: () async {
                   final picked = await _pickDate(_end);
                   if (picked == null || !mounted) return;
                   setState(() {
                     _end = picked;
                   });
-                },),
+                },
+              ),
               if (datesError != null)
                 Text(
                   datesError,

@@ -6,6 +6,7 @@ import 'package:joltikeep/app/theme.dart';
 import 'package:joltikeep/features/tournaments/domain/models.dart';
 import 'package:joltikeep/features/tournaments/presentation/screens/deck_picker.dart';
 import 'package:joltikeep/features/tournaments/presentation/screens/season_form.dart';
+import 'package:joltikeep/features/tournaments/presentation/screens/tournament_form.dart';
 import 'package:joltikeep/features/tournaments/presentation/widgets/season_header.dart';
 import 'package:joltikeep/features/tournaments/presentation/widgets/season_picker_sheet.dart';
 import 'package:joltikeep/features/tournaments/presentation/widgets/tournament_card.dart';
@@ -63,7 +64,20 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final season = ref.watch(displayedSeasonProvider);
+    final displayed = season.maybeWhen(data: (s) => s, orElse: () => null);
     return Scaffold(
+      floatingActionButton: displayed == null
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => TournamentFormScreen(season: displayed),
+                ),
+              ),
+              icon: const Icon(Icons.add),
+              label: const Text('Nouveau tournoi'),
+            ),
       body: SafeArea(
         child: season.when(
           data: (s) => s == null
@@ -162,6 +176,7 @@ class _SeasonView extends ConsumerWidget {
                   ),
                   const SizedBox(height: 12),
                 ],
+                Padding(padding: EdgeInsetsGeometry.all(40))
               ],
             ),
             loading: () => const Center(child: CircularProgressIndicator()),
